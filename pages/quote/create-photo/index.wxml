@@ -1,0 +1,93 @@
+<view class="create-photo-page">
+  <t-navbar title="拍照录入" left-arrow bind:go-back="onBack" />
+  <view class="content">
+    <view class="step-tip" wx:if="{{step === 1}}">
+      <text class="step-num">1</text>
+      <text>选择/拍摄报价单、名片或价签</text>
+    </view>
+    <view class="step-tip" wx:if="{{step === 2}}">
+      <text class="step-num">2</text>
+      <text>确认或修改识别结果</text>
+    </view>
+
+    <view wx:if="{{step === 1 && !imageUrl}}" class="upload-area" bindtap="onChooseImage">
+      <view class="upload-placeholder">
+        <text class="upload-icon">+</text>
+        <text class="upload-text">点击上传图片</text>
+      </view>
+    </view>
+    <view wx:elif="{{step === 1 && imageUrl && ocrLoading}}" class="upload-area loading-area">
+      <t-loading theme="dots" text="OCR 识别中..." />
+    </view>
+    <view wx:elif="{{step === 1 && imageUrl && !ocrLoading}}" class="image-preview">
+      <image src="{{imageUrl}}" mode="widthFix" class="preview-img" />
+    </view>
+
+    <view wx:if="{{step === 2}}" class="form-section">
+      <view class="form-item">
+        <text class="form-label">供应商 <text class="required">*</text></text>
+        <t-input
+          placeholder="供应商名称"
+          value="{{formData.supplierName}}"
+          bind:change="onSupplierInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">产品名称 <text class="required">*</text></text>
+        <t-input
+          placeholder="产品名称"
+          value="{{formData.productName}}"
+          bind:change="onProductInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">规格说明</text>
+        <t-textarea
+          placeholder="规格、材质等"
+          value="{{formData.specText}}"
+          bind:change="onSpecInput"
+          autosize
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">货币</text>
+        <picker mode="selector" range="{{currencies}}" value="{{currencyIndex}}" bindchange="onCurrencyChange">
+          <view class="picker-value">{{formData.currency}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">单价 <text class="required">*</text></text>
+        <t-input
+          type="digit"
+          placeholder="单价"
+          value="{{formData.unitPrice}}"
+          bind:change="onUnitPriceInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">MOQ</text>
+        <t-input
+          type="number"
+          placeholder="最小起订量"
+          value="{{formData.moq}}"
+          bind:change="onMoqInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">交期(天)</text>
+        <t-input
+          type="number"
+          placeholder="交期天数"
+          value="{{formData.leadTimeDays}}"
+          bind:change="onLeadTimeInput"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar" wx:if="{{step === 2}}">
+    <t-button theme="primary" block bindtap="onSave">
+      保存并返回项目详情
+    </t-button>
+  </view>
+</view>

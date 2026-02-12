@@ -1,4 +1,6 @@
 // app.js 入口
+const mockData = require('./utils/mockData');
+
 App({
     onLaunch: async function () {
         // 初始化 Promise 用于等待初始化完成
@@ -7,6 +9,11 @@ App({
         this.initPromise = new Promise((resolve) => {
             this._resolveInit = resolve;
         });
+
+        // MVP: 初始化 mock 数据（项目列表、报价数据）
+        this.globalData.projects = mockData.getInitialProjects();
+        this.globalData.quotesByProject = mockData.getInitialQuotesByProject();
+        this.globalData.currentProjectId = null;
 
         if (wx.cloud) {
             // 初始化云开发环境 cdn和云数据库

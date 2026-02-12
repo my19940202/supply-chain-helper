@@ -1,46 +1,54 @@
 {
-    "pages": [
-        "pages/user/index",
-        "pages/test/index"
-    ],
-    "lazyCodeLoading": "requiredComponents",
-    "usingComponents": {
-        "t-cell": "tdesign-miniprogram/cell/cell",
-        "t-link": "tdesign-miniprogram/link/link",
-        "t-message": "tdesign-miniprogram/message/message"
-    },
-    "window": {
-        "backgroundColor": "#F6F6F6",
-        "backgroundTextStyle": "light",
-        "navigationBarBackgroundColor": "#D4A574",
-        "navigationBarTitleText": "采购比价助手",
-        "navigationBarTextStyle": "white"
-    },
-    "sitemapLocation": "sitemap.json",
-    "permission": {
-        "scope.userLocation": {
-            "desc": "您的位置信息将用于在地图上显示您的位置，方便您查看供应链位置"
-        }
-    },
-    "requiredPrivateInfos": [
-        "getLocation"
-    ],
-    "tabBar": {
-        "color": "#999999",
-        "selectedColor": "#D4A574",
-        "list": [
-            {
-                "pagePath": "pages/test/index",
-                "iconPath": "images/chat.png",
-                "selectedIconPath": "images/chat_active.png",
-                "text": "导览"
-            },
-            {
-                "pagePath": "pages/user/index",
-                "iconPath": "images/user.png",
-                "selectedIconPath": "images/user_active.png",
-                "text": "我的"
-            }
-        ]
+  "pages": [
+    "pages/project/list/index",
+    "pages/project/detail/index",
+    "pages/quote/create/index",
+    "pages/quote/create-photo/index",
+    "pages/user/index",
+    "pages/test/index"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "t-cell": "tdesign-miniprogram/cell/cell",
+    "t-link": "tdesign-miniprogram/link/link",
+    "t-message": "tdesign-miniprogram/message/message"
+  },
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#D4A574",
+    "navigationBarTitleText": "采购比价助手",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于在地图上显示您的位置，方便您查看供应链位置"
     }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#D4A574",
+    "list": [
+      {
+        "pagePath": "pages/project/list/index",
+        "iconPath": "images/list.png",
+        "selectedIconPath": "images/list_active.png",
+        "text": "项目"
+      },
+      {
+        "pagePath": "pages/quote/create/index",
+        "iconPath": "images/chat.png",
+        "selectedIconPath": "images/chat_active.png",
+        "text": "新建"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "iconPath": "images/user.png",
+        "selectedIconPath": "images/user_active.png",
+        "text": "我的"
+      }
+    ]
+  }
 }

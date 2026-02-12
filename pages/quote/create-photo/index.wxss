@@ -1,0 +1,111 @@
+.create-photo-page {
+  min-height: 100vh;
+  background: #f6f6f6;
+  padding-bottom: 140rpx;
+}
+
+.content {
+  padding: 20rpx;
+}
+
+.step-tip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 24rpx;
+}
+
+.step-num {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  background: #D4A574;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 24rpx;
+}
+
+.upload-area {
+  background: #fff;
+  border-radius: 16rpx;
+  min-height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed #ddd;
+}
+
+.upload-placeholder {
+  text-align: center;
+}
+
+.upload-icon {
+  display: block;
+  font-size: 80rpx;
+  color: #D4A574;
+  margin-bottom: 16rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading-area {
+  flex-direction: column;
+}
+
+.image-preview {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.preview-img {
+  width: 100%;
+  display: block;
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.form-label .required {
+  color: #e34d59;
+}
+
+.picker-value {
+  font-size: 28rpx;
+  color: #333;
+  padding: 20rpx 0;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,37 @@
+<view class="quote-create-page">
+  <t-navbar title="新建报价" left-arrow bind:go-back="onBack" />
+  <view class="content">
+    <view class="tip-text">选择录入方式，推荐使用拍照快速录入报价单</view>
+    <view class="grid-section">
+      <t-grid column="3" border="{{false}}">
+        <t-grid-item bindtap="onPhotoEntry">
+          <view class="entry-item">
+            <view class="entry-icon photo">
+              <t-icon name="camera" size="80rpx" />
+            </view>
+            <text class="entry-label">拍照录入</text>
+            <text class="entry-desc">拍摄报价单/名片/价签</text>
+          </view>
+        </t-grid-item>
+        <t-grid-item bindtap="onVoiceEntry">
+          <view class="entry-item">
+            <view class="entry-icon voice">
+              <t-icon name="mic" size="80rpx" />
+            </view>
+            <text class="entry-label">语音录入</text>
+            <text class="entry-desc">语音转文字解析</text>
+          </view>
+        </t-grid-item>
+        <t-grid-item bindtap="onManualEntry">
+          <view class="entry-item">
+            <view class="entry-icon manual">
+              <t-icon name="edit" size="80rpx" />
+            </view>
+            <text class="entry-label">手工录入</text>
+            <text class="entry-desc">手动填写表单</text>
+          </view>
+        </t-grid-item>
+      </t-grid>
+    </view>
+  </view>
+</view>

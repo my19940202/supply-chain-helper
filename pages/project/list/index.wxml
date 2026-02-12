@@ -1,0 +1,66 @@
+<view class="project-list-page">
+  <text>fuyffufuuf </text>
+  <t-navbar title="比价项目" left-arrow="{{false}}" />
+  <view class="search-section">
+    <t-search
+      placeholder="搜索项目名/客户名"
+      value="{{searchKeyword}}"
+      bind:change="onSearch"
+      bind:submit="onSearch"
+    />
+  </view>
+  <view class="list-section">
+    <t-cell-group theme="card">
+      <block wx:for="{{projects}}" wx:key="id">
+        <t-cell
+          title="{{item.name}}"
+          note="{{item.clientName ? '客户: ' + item.clientName : ''}}"
+          hover
+          data-id="{{item.id}}"
+          bindtap="onProjectTap"
+        >
+          <view slot="description" class="project-meta">
+            <text class="meta-item">{{item.quoteCount}} 条报价</text>
+            <text class="meta-item">更新: {{item.updatedAt}}</text>
+            <view class="project-tag" wx:if="{{item.hasTop3}}">已选TOP3</view>
+            <view class="project-tag default" wx:else>未选供应商</view>
+          </view>
+        </t-cell>
+      </block>
+    </t-cell-group>
+    <view class="empty-state" wx:if="{{projects.length === 0}}">
+      <text>暂无比价项目</text>
+      <text class="empty-tip">点击右下角 + 新建项目</text>
+    </view>
+  </view>
+  <t-fab
+    icon="add"
+    bind:click="onAddProject"
+  />
+  <t-dialog
+    visible="{{showAddDialog}}"
+    title="新建比价项目"
+    confirm-btn="创建"
+    bind:confirm="onConfirmAddDialog"
+    bind:close="onCloseAddDialog"
+  >
+    <view slot="content" class="dialog-form">
+      <view class="form-item">
+        <text class="form-label">项目名称</text>
+        <t-input
+          placeholder="如: 客户A - 儿童玩具车 - 2025春季"
+          value="{{newProjectName}}"
+          bind:change="onNameInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">客户名（选填）</text>
+        <t-input
+          placeholder="如: 客户A"
+          value="{{newProjectClient}}"
+          bind:change="onClientInput"
+        />
+      </view>
+    </view>
+  </t-dialog>
+</view>

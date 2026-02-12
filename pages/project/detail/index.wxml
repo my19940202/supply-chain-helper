@@ -1,0 +1,87 @@
+<view class="project-detail-page">
+  <t-navbar
+    title="{{project ? project.name : '项目详情'}}"
+    left-arrow
+    bind:go-back="onBack"
+  >
+    <view slot="right" class="nav-right" bindtap="onGenerateOrder">
+      <text>生成报价</text>
+    </view>
+  </t-navbar>
+
+  <view class="sort-section">
+    <t-dropdown-menu>
+      <t-dropdown-item
+        label="排序"
+        options="{{sortOptions}}"
+        value="{{sortBy}}"
+        bind:change="onSortChange"
+      />
+    </t-dropdown-menu>
+  </view>
+
+  <t-tabs value="{{currentTab}}" bind:change="onTabChange">
+    <t-tab-panel label="全部报价" value="0">
+      <view class="quote-list">
+        <block wx:for="{{allQuotes}}" wx:key="id">
+          <view
+            class="quote-card"
+            data-id="{{item.id}}"
+            bindtap="onQuoteTap"
+          >
+            <view class="quote-header">
+              <text class="supplier-name">{{item.supplierName}}</text>
+              <t-tag theme="success" wx:if="{{item.isTop3}}" size="small">推荐</t-tag>
+              <t-tag theme="warning" wx:if="{{item.isAbnormalLow}}" size="small">异常低价</t-tag>
+            </view>
+            <view class="quote-body">
+              <view class="price-row">
+                <text class="price">{{item.currency}} {{item.unitPrice}}</text>
+                <text class="lead-time">交期 {{item.leadTimeDays}} 天</text>
+              </view>
+              <view class="score-row">
+                <t-rate value="{{item.totalScore}}" readonly size="24rpx" />
+                <text class="score-text">{{item.totalScore}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        <t-empty wx:if="{{allQuotes.length === 0}}" description="暂无报价" />
+      </view>
+    </t-tab-panel>
+    <t-tab-panel label="TOP3推荐" value="1">
+      <view class="quote-list">
+        <block wx:for="{{top3Quotes}}" wx:key="id">
+          <view
+            class="quote-card"
+            data-id="{{item.id}}"
+            bindtap="onQuoteTap"
+          >
+            <view class="quote-header">
+              <text class="supplier-name">{{item.supplierName}}</text>
+              <t-tag theme="success" wx:if="{{item.isTop3}}" size="small">推荐</t-tag>
+              <t-tag theme="warning" wx:if="{{item.isAbnormalLow}}" size="small">异常低价</t-tag>
+            </view>
+            <view class="quote-body">
+              <view class="price-row">
+                <text class="price">{{item.currency}} {{item.unitPrice}}</text>
+                <text class="lead-time">交期 {{item.leadTimeDays}} 天</text>
+              </view>
+              <view class="score-row">
+                <t-rate value="{{item.totalScore}}" readonly size="24rpx" />
+                <text class="score-text">{{item.totalScore}}</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        <t-empty wx:if="{{top3Quotes.length === 0}}" description="暂无TOP3推荐" />
+      </view>
+    </t-tab-panel>
+  </t-tabs>
+
+  <view class="bottom-bar">
+    <t-button theme="primary" block bindtap="onAddQuote">
+      新建报价
+    </t-button>
+  </view>
+</view>

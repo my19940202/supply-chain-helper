@@ -1,0 +1,66 @@
+.quote-create-page {
+  min-height: 100vh;
+  background: #f6f6f6;
+}
+
+.content {
+  padding: 40rpx 20rpx;
+}
+
+.tip-text {
+  text-align: center;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 60rpx;
+}
+
+.grid-section {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  padding: 40rpx 0;
+}
+
+.entry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+}
+
+.entry-icon {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.entry-icon.photo {
+  background: rgba(212, 165, 116, 0.2);
+  color: #D4A574;
+}
+
+.entry-icon.voice {
+  background: rgba(100, 150, 255, 0.2);
+  color: #6496ff;
+}
+
+.entry-icon.manual {
+  background: rgba(100, 200, 100, 0.2);
+  color: #64c864;
+}
+
+.entry-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.entry-desc {
+  font-size: 24rpx;
+  color: #999;
+}

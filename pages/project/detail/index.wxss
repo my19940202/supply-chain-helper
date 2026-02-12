@@ -1,0 +1,83 @@
+.project-detail-page {
+  min-height: 100vh;
+  background: #f6f6f6;
+  padding-bottom: 140rpx;
+}
+
+.nav-right {
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.sort-section {
+  background: #fff;
+}
+
+.quote-list {
+  padding: 20rpx;
+}
+
+.quote-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.quote-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.supplier-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.quote-body {
+  padding-left: 0;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.price {
+  font-size: 36rpx;
+  color: #D4A574;
+  font-weight: bold;
+}
+
+.lead-time {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.score-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background: #fff;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
