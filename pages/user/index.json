@@ -1,0 +1,11 @@
+{
+    "backgroundTextStyle": "dark",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "我的",
+    "enablePullDownRefresh": false,
+    "usingComponents": {
+        "t-icon": "tdesign-miniprogram/icon/icon",
+        "t-radio-group": "tdesign-miniprogram/radio-group/radio-group",
+        "t-radio": "tdesign-miniprogram/radio/radio"
+    }
+}
